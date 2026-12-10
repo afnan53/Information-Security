@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/drand/:path*",
+      "destination": "https://drand.cloudflare.com/:path*"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://veridraw-json-production.up.railway.app/api/:path*"
     },
