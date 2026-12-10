@@ -4,8 +4,8 @@ import {DRAND_CHAIN_HASH} from './commitment.js';
 export async function fetchVerifiedDrandRound(round) {
   if(!Number.isSafeInteger(round)||round<1) throw new Error('Invalid round');
   const {HttpCachingChain,HttpChainClient,fetchBeacon} = await import('drand-client');
-  const opts={disableBeaconVerification:false,noCache:false,apiVersion:'v2',chainVerificationParams:{chainHash:DRAND_CHAIN_HASH}};
-  const chain=new HttpCachingChain(`https://api.drand.sh/v2/chains/${DRAND_CHAIN_HASH}`,opts);
+  const opts={disableBeaconVerification:false,noCache:false,chainVerificationParams:{chainHash:DRAND_CHAIN_HASH}};
+  const chain = new HttpCachingChain(`https://api.drand.sh/${DRAND_CHAIN_HASH}`,opts);
   const client=new HttpChainClient(chain,opts);
   const b=await fetchBeacon(client,round);
   if(b.round!==round || !/^[0-9a-f]{64}$/.test(b.randomness) || !/^[0-9a-f]+$/.test(b.signature)) throw new Error('Malformed or unexpected verified drand response');
