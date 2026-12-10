@@ -25,10 +25,15 @@ export async function fetchVerifiedDrandRound(round) {
         }
     };
 
-    const chain = new HttpCachingChain(
-        `https://drand.cloudflare.com/${DRAND_CHAIN_HASH}`,
-        opts
-    );
+    // Browser uses the same-origin Vercel proxy.
+    // Backend and CLI contact drand directly.
+    const isBrowser = typeof window !== 'undefined';
+
+    const baseUrl = isBrowser
+        ? `${window.location.origin}/drand/${DRAND_CHAIN_HASH}`
+        : `https://drand.cloudflare.com/${DRAND_CHAIN_HASH}`;
+
+    const chain = new HttpCachingChain(baseUrl, opts);
 
     const client = new HttpChainClient(chain, opts);
 
